@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "frozen": [
+    {
+      "version": "v0.1-demo",
+      "language": "zh",
+      "frozen_at": "2026-12-22",
+      "content": {
+        "path": "content/resume_zh_v0.1-demo.yaml",
+        "sha256": "054e408c75459585982501ed31f5955e2c3d8deb75e5135f1db1d272d5460a97"
+      },
+      "template": {
+        "path": "templates/resume_zh_v0.1-demo.html.tpl",
+        "sha256": "761ab0c48c63b06855a1648c24cba525d45ee1a870a9b0922a8ede1aa8a36833"
+      },
+      "deliverables": [
+        {
+          "path": "deliverables/resume_zh_v0.1-demo.html",
+          "sha256": "cfc793f56420943b096c9de5061e8cea4bd0f06f91d41493fa802d11df72ba36"
+        },
+        {
+          "path": "deliverables/resume_zh_v0.1-demo.pdf",
+          "sha256": "1062320974bf6758e27c2606cd5ad24a93a0fb9677340feb0bb2793e4dd4b95d"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,527 @@
+<!doctype html>
+<!--
+  resume_zh_v0.1.html.tpl — 与内容分离的 A4 简历版式模板。
+
+  * 改内容：编辑 content/*.yaml，然后重新构建；不要手改生成的 HTML。
+  * 改版式：先 new-version 复制出新的 YAML 与模板，再改新模板；已冻结版本不回写。
+  * 本模板由构建器注入五类占位符（LANG、DOCUMENT_TITLE、RESUME_BODY、
+    FOOTER_LEFT_CSS、PAGE_COUNTER_CSS）；每个必须恰好出现一次。
+  * 本文件只负责样式与骨架，具体字段含义见 ../content/README.md。
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>示例候选人｜虚构简历示例</title>
+  <style>
+    :root {
+      --ink: #18232e;
+      --muted: #5f6e7c;
+      --navy: #123a57;
+      --accent: #0b678f;
+      --rule: #2f7aa8;
+      --line: #d8e3eb;
+      --soft: #edf5fa;
+      --soft-border: #cbdde9;
+      --screen-bg: #e9eef3;
+      /* 中文字体优先用系统常见且 ToUnicode 映射正常的字体；Windows 先命中
+         Microsoft YaHei，Linux 先命中 Noto Sans CJK SC，macOS 先命中 PingFang SC。 */
+      --font-sans: "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei",
+        "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Segoe UI",
+        "Helvetica Neue", Arial, sans-serif;
+    }
+
+    /* A4 纵向；页脚/页码由 @page 页边距框生成（新版本 Chromium 支持）。 */
+    @page {
+      size: A4;
+      margin: 14mm 14mm 18mm 14mm;
+      @bottom-left {
+        content: "虚构示例 · 全部人物、机构、项目与数字均为虚构";
+        font-family: "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei",
+          "PingFang SC", "Segoe UI", sans-serif;
+        font-size: 7.6pt;
+        color: #6c7a88;
+      }
+      @bottom-right {
+        content: "第 " counter(page) " / " counter(pages) " 页";
+        font-family: "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei",
+          "PingFang SC", "Segoe UI", sans-serif;
+        font-size: 7.6pt;
+        color: #6c7a88;
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+      -webkit-text-size-adjust: 100%;
+    }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: #fff;
+      font-family: var(--font-sans);
+      font-size: 9.35pt;
+      line-height: 1.56;
+      font-weight: 400;
+      text-rendering: optimizeLegibility;
+    }
+    a { color: inherit; text-decoration: none; }
+    p { margin: 0; }
+
+    /* 屏幕预览：模拟 A4 纸张；打印时在 @page 中处理页边距，不需要 .sheet 内边距。 */
+    @media screen {
+      body { background: var(--screen-bg); padding: 24px 12px; }
+      .sheet {
+        width: 210mm;
+        min-height: 297mm;
+        margin: 0 auto;
+        padding: 14mm 14mm 18mm;
+        background: #fff;
+        box-shadow: 0 3mm 10mm rgba(20, 40, 60, 0.14);
+      }
+    }
+    @media screen and (max-width: 860px) {
+      body { padding: 0; }
+      .sheet { width: auto; min-height: 0; padding: 22px 18px 26px; box-shadow: none; }
+    }
+
+    .sheet { width: auto; }
+    .hero {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 8mm;
+      padding-top: 3.2mm;
+      border-top: 1.1mm solid var(--navy);
+    }
+    .hero-main { min-width: 0; }
+    h1 {
+      margin: 0;
+      color: var(--navy);
+      font-size: 23pt;
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: 0.09em;
+    }
+    .headline {
+      margin-top: 1.9mm;
+      color: var(--accent);
+      font-size: 10.3pt;
+      font-weight: 600;
+      line-height: 1.45;
+      letter-spacing: 0.035em;
+    }
+    .contact-list {
+      display: grid;
+      grid-template-columns: repeat(2, max-content);
+      justify-content: end;
+      align-content: end;
+      column-gap: 5.2mm;
+      row-gap: 0.95mm;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      color: var(--ink);
+      font-size: 8.55pt;
+      line-height: 1.42;
+    }
+    .contact-list li {
+      display: flex;
+      align-items: baseline;
+      gap: 1.15mm;
+      white-space: nowrap;
+    }
+    .contact-label {
+      color: var(--muted);
+      font-size: 7.8pt;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+    .contact-list a {
+      color: var(--ink);
+      border-bottom: 0.2mm dotted #a9bfce;
+      padding-bottom: 0.12mm;
+    }
+
+    .disclaimer {
+      display: flex;
+      align-items: flex-start;
+      gap: 2mm;
+      margin: 0 0 3.6mm;
+      padding: 2.1mm 2.8mm;
+      border: 0.3mm solid #e6c48f;
+      border-left: 1.15mm solid #c97a12;
+      border-radius: 1mm;
+      background: #fff8ec;
+      color: #7b4a0c;
+      font-size: 8.3pt;
+      line-height: 1.5;
+    }
+    .disclaimer-mark {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 3.3mm;
+      height: 3.3mm;
+      margin-top: 0.25mm;
+      border-radius: 50%;
+      background: #c97a12;
+      color: #fff;
+      font-size: 7.3pt;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .section { margin-top: 4.9mm; }
+    .section-title {
+      margin: 0 0 2.2mm;
+      padding: 0 0 1.25mm;
+      border-bottom: 0.35mm solid var(--line);
+      color: var(--navy);
+      font-size: 11.6pt;
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: 0.08em;
+    }
+    .section-title::before {
+      content: "";
+      display: inline-block;
+      width: 1.1mm;
+      height: 3.9mm;
+      margin-right: 2.2mm;
+      vertical-align: -0.35mm;
+      border-radius: 0.6mm;
+      background: var(--rule);
+    }
+    .section.compact { margin-top: 3.9mm; }
+    .section.compact .section-title { margin-bottom: 1.7mm; }
+
+    .prose {
+      color: #1d2934;
+      font-size: 9.4pt;
+      line-height: 1.68;
+    }
+
+    /* 主要流式容器刻意使用普通块级布局：flex 跨页时会让 Chromium 的
+       PDF 内容流与阅读顺序不一致，影响复制/ATS 文本抽取。 */
+    .entry + .entry { margin-top: 3.8mm; }
+    .entry-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 4mm;
+      margin-bottom: 1.05mm;
+    }
+    .entry-ident {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      column-gap: 2mm;
+      row-gap: 0.3mm;
+      min-width: 0;
+    }
+    .entry-heading {
+      margin: 0;
+      color: var(--navy);
+      font-size: 10.15pt;
+      font-weight: 700;
+      line-height: 1.4;
+      letter-spacing: 0.01em;
+    }
+    .entry-subheading {
+      color: var(--accent);
+      font-size: 9.3pt;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+    .entry-subheading::before {
+      content: "·";
+      margin-right: 1.6mm;
+      color: #93a8b8;
+      font-weight: 400;
+    }
+    .entry-meta {
+      flex: 0 0 auto;
+      color: var(--muted);
+      font-size: 8.55pt;
+      line-height: 1.5;
+      white-space: nowrap;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    .entry-summary {
+      margin: 0 0 1.05mm;
+      color: #2a3743;
+      font-size: 9.3pt;
+      line-height: 1.56;
+    }
+    .entry-details {
+      margin: 0;
+      color: var(--muted);
+      font-size: 8.9pt;
+      line-height: 1.55;
+    }
+    .entry-details + .bullets { margin-top: 1.2mm; }
+
+    .bullets {
+      margin: 1mm 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    .bullets li + li { margin-top: 1.2mm; }
+    .bullets li {
+      margin: 0;
+      padding-left: 4.1mm;
+      color: #1b2732;
+      font-size: 9.2pt;
+      line-height: 1.58;
+    }
+    .bullets li::before {
+      content: "";
+      display: inline-block;
+      width: 1.25mm;
+      height: 1.25mm;
+      margin-left: -4.1mm;
+      margin-right: 2.85mm;
+      vertical-align: 0.16em;
+      border-radius: 50%;
+      background: var(--rule);
+    }
+    .lead {
+      display: inline-block;
+      margin: 0 0.9mm 0.1mm 0;
+      padding: 0.12mm 1.15mm 0.28mm;
+      border-radius: 0.75mm;
+      background: var(--soft);
+      color: #0b557e;
+      font-size: 8.3pt;
+      font-weight: 700;
+      line-height: 1.38;
+      letter-spacing: 0.015em;
+    }
+    .metric { color: #075f8b; font-weight: 700; }
+    strong { color: #0a1a27; font-weight: 700; }
+    em { font-style: italic; }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.1mm;
+      margin-top: 1.25mm;
+    }
+    .tag {
+      display: inline-block;
+      padding: 0.2mm 1.15mm 0.28mm;
+      border: 0.18mm solid #d5e2ec;
+      border-radius: 0.9mm;
+      background: #f7fafc;
+      color: #4d6172;
+      font-size: 7.85pt;
+      line-height: 1.45;
+    }
+
+    .skills {
+      margin: 0;
+    }
+    .skill-row + .skill-row { margin-top: 1.25mm; }
+    .skill-row {
+      display: grid;
+      grid-template-columns: 27mm 1fr;
+      align-items: baseline;
+      column-gap: 2.4mm;
+    }
+    .skill-row dt {
+      color: var(--navy);
+      font-size: 9.05pt;
+      font-weight: 700;
+      line-height: 1.55;
+    }
+    .skill-row dd {
+      margin: 0;
+      color: #253340;
+      font-size: 9.1pt;
+      line-height: 1.55;
+    }
+
+    @media print {
+      .section-title,
+      .entry-head,
+      .entry-summary,
+      .entry-details { break-after: avoid; }
+      .entry-head,
+      .entry-summary,
+      .bullets li,
+      .skill-row,
+      .tag,
+      .disclaimer { break-inside: avoid; }
+      .entry, .section { break-inside: auto; }
+      p, li { orphans: 2; widows: 2; }
+    }
+  </style>
+</head>
+<body>
+  <main class="sheet">
+    <div class="disclaimer" role="note"><span class="disclaimer-mark" aria-hidden="true">!</span><span>虚构示例：本简历中的人物、机构、项目、指标与所有数字均为虚构，仅用于演示写作方式与版式，不代表任何真实候选人。</span></div>
+
+    <header class="hero">
+      <div class="hero-main">
+        <h1>示例候选人</h1>
+        <p class="headline">高级软件工程师 · 分布式系统与平台工程</p>
+      </div>
+      <ul class="contact-list">
+        <li><span class="contact-label">邮箱</span><a href="mailto:candidate@example.com">candidate@example.com</a></li>
+        <li><span class="contact-label">电话</span>000-0000-0000（虚构）</li>
+        <li><span class="contact-label">城市</span>示例城市（虚构）</li>
+        <li><span class="contact-label">GitHub</span><a href="https://github.com/example-candidate">github.com/example-candidate</a></li>
+      </ul>
+    </header>
+
+  <section class="section section-text" id="sec-summary" aria-labelledby="sec-summary-title">
+    <h2 class="section-title" id="sec-summary-title">个人简介</h2>
+    <p class="prose"><span class="metric">7 年（虚构）</span>后端与平台工程经验，主要方向是交易系统的稳定性、数据一致性与可观测性建设。曾在两家虚构公司负责核心服务从零到一的落地与持续治理；习惯先用<strong>清晰的问题边界和验收指标</strong>对齐目标，再用<strong>可灰度、可回滚的方案</strong>推进改造。希望继续在分布式系统与平台工程方向深耕。</p>
+  </section>
+
+  <section class="section section-entries" id="sec-experience" aria-labelledby="sec-experience-title">
+    <h2 class="section-title" id="sec-experience-title">工作经历</h2>
+    <div class="entries">
+      <article class="entry">
+        <header class="entry-head">
+          <div class="entry-ident">
+            <h3 class="entry-heading">示例科技（虚构）</h3>
+            <span class="entry-subheading">高级软件工程师</span>
+          </div>
+          <div class="entry-meta">2022.03 – 至今 · 示例城市（虚构）</div>
+        </header>
+        <p class="entry-summary">负责示例交易平台的订单链路与稳定性建设，带领 6 人小组（虚构）完成核心服务拆分、治理与日常值班。</p>
+        <ul class="bullets">
+          <li><span class="lead">订单链路重构</span>主导订单服务的领域拆分与异步化改造，把单库事务收敛为“<strong>状态机 + 幂等事件</strong>”，使<span class="metric">峰值吞吐提升约 2.5 倍（虚构数据）</span>，<span class="metric">P99 写入延迟从 480 ms 降至 130 ms（虚构数据）</span>。</li>
+          <li><span class="lead">稳定性治理</span>梳理核心链路依赖，落地<strong>超时预算、熔断降级与分级限流</strong>，并牵头两次大促全链路演练（虚构）；大促期间<span class="metric">核心下单成功率保持 99.95%（虚构数据）</span>，故障平均恢复时间<span class="metric">从 35 分钟缩短到 8 分钟（虚构数据）</span>。</li>
+          <li><span class="lead">数据一致性</span>设计基于<strong>本地消息表与对账补偿</strong>的跨服务一致性方案，将<span class="metric">日终对账差异率从 0.8% 降到 0.03%（虚构数据）</span>；同步沉淀幂等键规范、补偿任务模板与回归用例，减少重复排查。</li>
+          <li><span class="lead">团队协作</span>推动<strong>设计评审、变更分级与值班复盘机制</strong>，带教 3 名新同事（虚构）；把高频故障整理成可复用的排查手册，<span class="metric">季度线上告警量下降 40%（虚构数据）</span>。</li>
+        </ul>
+        <div class="tags"><span class="tag">Go</span><span class="tag">MySQL</span><span class="tag">Kafka</span><span class="tag">Redis</span><span class="tag">Kubernetes</span></div>
+      </article>
+      <article class="entry">
+        <header class="entry-head">
+          <div class="entry-ident">
+            <h3 class="entry-heading">示例云（虚构）</h3>
+            <span class="entry-subheading">软件工程师</span>
+          </div>
+          <div class="entry-meta">2019.07 – 2022.02 · 示例城市（虚构）</div>
+        </header>
+        <p class="entry-summary">参与示例云计费平台从单体到微服务的迁移，负责计量聚合与账单生成模块的设计、实现与上线支持。</p>
+        <ul class="bullets">
+          <li><span class="lead">计量链路</span>重构计量数据的批处理链路，以“<strong>分片 + 水位线</strong>”替代全量扫描，把日账单生成耗时<span class="metric">从 6 小时缩短到 90 分钟（虚构数据）</span>，并支持失败分片重跑与数据补录。</li>
+          <li><span class="lead">配置与灰度</span>为计费规则引入<strong>版本化配置与灰度发布</strong>，支持按租户回滚；上线后因配置错误导致的<span class="metric">工单量减少 60%（虚构数据）</span>。</li>
+          <li><span class="lead">质量建设</span>补齐核心计费场景的<strong>契约测试与数据校验</strong>，把发布前回归时间<span class="metric">从 2 天压缩到半天（虚构数据）</span>，并推动关键路径纳入发布门禁。</li>
+        </ul>
+        <div class="tags"><span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">Hadoop</span><span class="tag">Airflow</span></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section section-entries" id="sec-projects" aria-labelledby="sec-projects-title">
+    <h2 class="section-title" id="sec-projects-title">项目经历</h2>
+    <div class="entries">
+      <article class="entry">
+        <header class="entry-head">
+          <div class="entry-ident">
+            <h3 class="entry-heading">订单平台稳定性与一致性改造</h3>
+            <span class="entry-subheading">技术负责人</span>
+          </div>
+          <div class="entry-meta">2023.03 – 2024.09 · 示例科技（虚构）</div>
+        </header>
+        <p class="entry-summary">面对订单量增长与频繁大促，牵头拆分交易核心、统一异常处理与数据校验，在吞吐、延迟与一致性之间取得平衡。</p>
+        <ul class="bullets">
+          <li><span class="lead">问题与目标</span>原有单库订单服务在高峰下锁竞争明显，跨服务数据不一致依赖人工排查；与业务方约定以 P99 延迟、核心下单成功率与日终差异率作为验收指标。</li>
+          <li><span class="lead">方案设计</span>以<strong>订单状态机</strong>为核心拆分读写路径，引入<strong>幂等事件与对账补偿</strong>；将限流、熔断和超时预算下沉到统一网关，并用<strong>影子流量</strong>验证灰度方案。</li>
+          <li><span class="lead">推进与结果</span>分多个批次迁移 12 个调用方（虚构），完成 4 次全链路演练（虚构）后逐批切换；核心接口 <span class="metric">P99 延迟下降 62%（虚构数据）</span>，<span class="metric">对账差异率稳定在 0.02% 以下（虚构数据）</span>。</li>
+          <li><span class="lead">复盘与沉淀</span>把迁移检查表、回滚脚本与故障演练剧本沉淀为团队标准，后续新服务接入<span class="metric">平均节省 3 人日（虚构数据）</span>。</li>
+        </ul>
+      </article>
+      <article class="entry">
+        <header class="entry-head">
+          <div class="entry-ident">
+            <h3 class="entry-heading">可观测性平台建设</h3>
+            <span class="entry-subheading">核心贡献者</span>
+          </div>
+          <div class="entry-meta">2023.06 – 2024.03 · 示例科技（虚构）</div>
+        </header>
+        <p class="entry-summary">针对指标口径分散、排障依赖人工拼日志的问题，建设统一的指标、日志与链路追踪入口，让常见故障可以在一个视图内完成定位。</p>
+        <ul class="bullets">
+          <li><span class="lead">统一采集</span>定义服务端指标命名与标签规范，接入 40+ 个服务（虚构），把核心业务看板从分散的多张报表合并为 1 套统一视图（虚构）。</li>
+          <li><span class="lead">排障效率</span>打通网关、服务与消息队列的追踪 ID，增加慢调用归因视图；试点团队的 <span class="metric">MTTR 从 45 分钟降至 15 分钟（虚构数据）</span>。</li>
+          <li><span class="lead">成本控制</span>通过采样、冷热分层与指标降精度，在数据量增长 3 倍（虚构）的情况下，把存储成本控制在原预算范围内。</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="section section-skills" id="sec-skills" aria-labelledby="sec-skills-title">
+    <h2 class="section-title" id="sec-skills-title">专业技能</h2>
+    <dl class="skills">
+      <div class="skill-row"><dt>语言</dt><dd>Go（主力）、Java、Python、SQL</dd></div>
+      <div class="skill-row"><dt>后端与架构</dt><dd>微服务、gRPC、REST、Kafka、事件驱动、状态机、幂等与一致性</dd></div>
+      <div class="skill-row"><dt>数据与存储</dt><dd>MySQL、Redis、ClickHouse、对象存储、批处理与分片</dd></div>
+      <div class="skill-row"><dt>稳定性与平台</dt><dd>Kubernetes、Docker、Prometheus、OpenTelemetry、限流 / 熔断 / 降级、灰度与回滚</dd></div>
+      <div class="skill-row"><dt>协作</dt><dd>技术方案评审、跨团队推进、带教、on-call 复盘</dd></div>
+    </dl>
+  </section>
+
+  <section class="section section-entries compact" id="sec-education" aria-labelledby="sec-education-title">
+    <h2 class="section-title" id="sec-education-title">教育经历</h2>
+    <div class="entries">
+      <article class="entry">
+        <header class="entry-head">
+          <div class="entry-ident">
+            <h3 class="entry-heading">示例大学（虚构）</h3>
+            <span class="entry-subheading">计算机科学与技术硕士</span>
+          </div>
+          <div class="entry-meta">2016.09 – 2019.06 · 示例城市（虚构）</div>
+        </header>
+        <p class="entry-details">研究方向：分布式系统与数据一致性（虚构）；课程：分布式系统、数据库系统、操作系统。</p>
+      </article>
+      <article class="entry">
+        <header class="entry-head">
+          <div class="entry-ident">
+            <h3 class="entry-heading">示例理工学院（虚构）</h3>
+            <span class="entry-subheading">软件工程学士</span>
+          </div>
+          <div class="entry-meta">2012.09 – 2016.06 · 示例城市（虚构）</div>
+        </header>
+        <p class="entry-details">主修课程：数据结构、计算机网络、软件工程（以上均为虚构示例）。</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section section-entries compact" id="sec-sharing" aria-labelledby="sec-sharing-title">
+    <h2 class="section-title" id="sec-sharing-title">技术分享与开源</h2>
+    <div class="entries">
+      <article class="entry">
+        <header class="entry-head">
+          <div class="entry-ident">
+            <h3 class="entry-heading">订单迁移的可回滚实践（内部分享）</h3>
+            <span class="entry-subheading">主讲</span>
+          </div>
+          <div class="entry-meta">2024.05 · 示例科技（虚构）</div>
+        </header>
+        <p class="entry-details">面向 30+ 名研发同学（虚构）拆解双写迁移、灰度回滚与对账补偿的取舍，并把讨论结果整理为团队迁移检查表与演练脚本。</p>
+      </article>
+      <article class="entry">
+        <header class="entry-head">
+          <div class="entry-ident">
+            <h3 class="entry-heading">示例限流实验工具（虚构开源项目）</h3>
+            <span class="entry-subheading">维护者</span>
+          </div>
+          <div class="entry-meta">2023.10 – 2024.02 · 示例城市（虚构）</div>
+        </header>
+        <p class="entry-details">用于对比令牌桶与滑动窗口策略的小型实验项目（虚构）；提供可复现的回放脚本与基准结果，供团队在技术选型时参考。</p>
+      </article>
+    </div>
+  </section>
+  </main>
+</body>
+</html>

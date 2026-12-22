@@ -1,0 +1,91 @@
+Coding practice pack - verification output
+==========================================
+Commands were run from the coding pack root (the directory containing README.md).
+No packages were installed. PyTorch is NOT installed in this environment.
+
+Environment
+-----------
+$ python --version
+Python 3.9.5
+
+$ python -c "import torch"
+ModuleNotFoundError: No module named 'torch'
+(exit code 1; the PyTorch drills were NOT executed)
+
+$ python -m py_compile reference/data_tasks.py reference/test_data_tasks.py \
+    reference/torch_drills.py reference/test_torch_drills.py reference/check_static.py
+(exit code 0; compile check only, nothing is imported or executed)
+
+1) Data-task unittest suite
+---------------------------
+$ python reference/test_data_tasks.py -v
+test_all_correct_and_all_wrong (__main__.ClassificationMetricsTests) ... ok
+test_empty_or_invalid_inputs (__main__.ClassificationMetricsTests) ... ok
+test_ignore_index_in_valid_prediction_raises (__main__.ClassificationMetricsTests) ... ok
+test_ignore_index_removes_positions (__main__.ClassificationMetricsTests) ... ok
+test_known_multiclass_example (__main__.ClassificationMetricsTests) ... ok
+test_random_against_bruteforce (__main__.ClassificationMetricsTests) ... ok
+test_string_labels_and_explicit_labels (__main__.ClassificationMetricsTests) ... ok
+test_zero_denominators (__main__.ClassificationMetricsTests) ... ok
+test_all_bad_lines (__main__.JsonlCleanAggregateTests) ... ok
+test_duplicate_rules (__main__.JsonlCleanAggregateTests) ... ok
+test_earliest_timestamps_and_zero_latency (__main__.JsonlCleanAggregateTests) ... ok
+test_full_report (__main__.JsonlCleanAggregateTests) ... ok
+test_missing_optional_fields_and_unknown_kind (__main__.JsonlCleanAggregateTests) ... ok
+test_schema_and_bad_rows_are_isolated (__main__.JsonlCleanAggregateTests) ... ok
+test_streaming_generator_input (__main__.JsonlCleanAggregateTests) ... ok
+test_latency_summary_empty (__main__.LatencySummaryTests) ... ok
+test_latency_summary_known_values (__main__.LatencySummaryTests) ... ok
+test_latency_summary_rejects_bad_telemetry (__main__.LatencySummaryTests) ... ok
+test_percentiles_are_monotonic (__main__.LatencySummaryTests) ... ok
+test_quantile_empty (__main__.LatencySummaryTests) ... ok
+test_quantile_invalid (__main__.LatencySummaryTests) ... ok
+test_quantile_known_values (__main__.LatencySummaryTests) ... ok
+test_quantile_order_independent_and_non_mutating (__main__.LatencySummaryTests) ... ok
+test_masked_mean_pool (__main__.PaddingTests) ... ok
+test_pad_accepts_generator (__main__.PaddingTests) ... ok
+test_pad_invalid_inputs (__main__.PaddingTests) ... ok
+test_pad_shapes_mask_and_pad_value (__main__.PaddingTests) ... ok
+test_unpad_and_pool_invalid_inputs (__main__.PaddingTests) ... ok
+test_unpad_roundtrip_and_copies (__main__.PaddingTests) ... ok
+test_email_and_phone (__main__.RedactTextTests) ... ok
+test_plain_text_and_type (__main__.RedactTextTests) ... ok
+test_accepts_generator_and_does_not_mutate_rows (__main__.StratifiedSampleTests) ... ok
+test_default_buckets_and_stringification (__main__.StratifiedSampleTests) ... ok
+test_deterministic_and_quota_order_independent (__main__.StratifiedSampleTests) ... ok
+test_duplicate_ids_removed_first_wins (__main__.StratifiedSampleTests) ... ok
+test_invalid_inputs (__main__.StratifiedSampleTests) ... ok
+test_local_rng_does_not_affect_global_random (__main__.StratifiedSampleTests) ... ok
+test_quota_report_and_shortfall (__main__.StratifiedSampleTests) ... ok
+test_seed_changes_selection (__main__.StratifiedSampleTests) ... ok
+test_short_bucket_never_repeats_rows (__main__.StratifiedSampleTests) ... ok
+
+----------------------------------------------------------------------
+Ran 40 tests in 0.004s
+
+OK
+(exit code 0)
+
+Note: during preparation, the five runnable example blocks embedded in DATA_TASKS.md
+were also executed with a temporary extractor (all printed "D1..D5 example passed");
+the extractor was removed to keep the public file set minimal. The maintained
+regression suite is test_data_tasks.py above.
+
+2) Static consistency / links / hygiene
+---------------------------------------
+$ python reference/check_static.py
+[ok] 5 reference/*.py files parsed and compiled
+[ok] CORE_DRILLS.md: 12 drills; 14 python blocks parse; 19/19 definitions match torch_drills.py
+[ok] DATA_TASKS.md: 5 tasks; 10 python blocks parse; 13/13 definitions match data_tasks.py; 5 runnable examples
+[ok] local markdown links checked: 38
+[ok] hygiene scan: 10 text files, no machine-specific paths
+[ok] PyTorch 'not executed here' notice present in all required docs
+static checks passed (syntax/consistency only; PyTorch code was NOT executed)
+(exit code 0)
+
+3) PyTorch drills
+-----------------
+Not executed: torch is not installed.
+Run `python reference/test_torch_drills.py -v` in a PyTorch environment.
+A temporary NumPy-only math cross-check was also used; it is not shipped and is
+not an execution of the PyTorch code.

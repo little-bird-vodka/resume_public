@@ -1,0 +1,121 @@
+# ============================================================================
+# 简历占位模板（resume_zh_v0.1.yaml）
+#
+# 这是一个可直接构建的空白骨架，但其中所有 [待填写：…] 都必须替换后才能投递。
+# 不要直接投递模板；请先按 content/README.md 的“建立新版本”复制出 v0.2 再编辑。
+# 完整虚构示例（可参考好 bullet、证据和版式）：examples/demo/
+#
+# 语法：YAML（2 空格缩进，不要 Tab）；长句可用 >- 折叠。
+# 字段完整说明：content/README.md；错误时构建器会给出具体字段路径。
+# ============================================================================
+
+schema_version: 1
+resume_version: v0.1
+language: zh
+
+meta:
+  # 浏览器标题；省略则自动使用“姓名｜简历”。
+  title: "[待填写：姓名]｜个人简历"
+  # 顶部提示条。占位模板保留它以防误投；替换完内容后删除 disclaimer 与 footer_note。
+  disclaimer: 这是模板占位内容：请先替换所有方括号占位符，完成后删除本提示并重新构建。
+  # 页脚左侧；省略则自动使用“姓名｜简历”。
+  footer_note: 模板占位内容 · 请替换后再投递
+
+profile:
+  name: "[待填写：姓名]"
+  headline: "[待填写：目标岗位 · 一句话定位]"
+  contacts:
+    - label: 邮箱
+      value: "[待填写：邮箱]"
+      # 替换后取消注释并改成自己的邮箱，可点击发信：
+      # href: "mailto:you@example.com"
+    - label: 电话
+      value: "[待填写：电话]"
+    - label: 城市
+      value: "[待填写：城市]"
+    - label: 链接
+      value: "[待填写：GitHub 或作品集链接]"
+      # href: "https://example.com"
+
+sections:
+  # 版块顺序由本列表顺序决定；可以增删或重命名版块。
+  # 可用 kind：text（段落）、entries（带标题的经历/项目/教育等条目）、skills（分组技能）。
+  # 不需要的版块整段删除即可；不要把“教育经历”等写死成必填。
+
+  - id: summary
+    title: 个人简介
+    kind: text
+    text: >-
+      [待填写：用 2–3 句话说明经验年限、技术方向、代表性成果与目标岗位。
+      先写面向读者的定位与范围，再写一两个能支撑定位的事实；不要写空泛的自我评价。]
+    # 格式短语必须原样出现在 text 中，且不能互相重叠；每条通常 1–2 处即可：
+    # highlights: ["关键数字或结论"]
+    # bold: ["核心动作或方案关键词"]
+
+  - id: experience
+    title: 工作经历
+    kind: entries
+    items:
+      - heading: "[待填写：公司名称]"
+        subheading: "[待填写：职位]"
+        meta: "[待填写：起止时间 · 城市]"
+        summary: "[待填写：一行说明职责范围或业务背景]"
+        bullets:
+          - lead: "[待填写：要点标签]"
+            text: >-
+              [待填写：行动 + 对象 + 方法 + 结果；有数字时必须能回溯到证据台账，
+              并在示例中注明数字口径。]
+            # highlights: ["可验证的关键结果"]
+            # bold: ["关键方案或动作"]
+          - lead: "[待填写：要点标签]"
+            text: "[待填写：另一条要点；建议每个条目 2–4 条，每条只讲一个重点。]"
+        tags: ["[待填写：技术或能力关键词]"]
+
+  - id: projects
+    title: 项目经历
+    kind: entries
+    items:
+      - heading: "[待填写：项目名称]"
+        subheading: "[待填写：你的角色]"
+        meta: "[待填写：起止时间 · 所属组织（可选）]"
+        summary: "[待填写：一行说明项目背景、目标与你的职责边界]"
+        bullets:
+          - lead: 问题与目标
+            text: "[待填写：要解决什么问题？成功标准是什么？]"
+          - lead: 方案与取舍
+            text: "[待填写：你做了什么关键设计？为什么这样取舍？]"
+          - lead: 结果与沉淀
+            text: "[待填写：结果如何？留下了什么可复用的资产或机制？]"
+        # 没有技术标签可删除 tags；没有独立项目可整段删除本版块。
+
+  - id: skills
+    title: 专业技能
+    kind: skills
+    items:
+      - label: 语言
+        text: "[待填写：常用语言及熟练程度；只写面试可验证的内容]"
+      - label: 工程实践
+        text: "[待填写：框架、工具、方法与协作能力；按目标岗位相关度排序]"
+
+  - id: education
+    title: 教育经历
+    kind: entries
+    compact: true
+    items:
+      - heading: "[待填写：学校名称]"
+        subheading: "[待填写：学位与专业]"
+        meta: "[待填写：起止时间]"
+        details: "[待填写：研究方向、课程或荣誉；没有可删除 details 或整段删除本版块]"
+
+  # 其他可选版块也复用 entries，例如论文、专利、演讲、获奖或证书。
+  # 不要求学术履历，不必为了“完整”保留不相关条目；下面仅示意字段：
+  #
+  # - id: selected-publications
+  #   title: 代表论文
+  #   kind: entries
+  #   items:
+  #     - heading: "[待填写：论文完整题名]"
+  #       subheading: "[待填写：会议 / 期刊]"
+  #       meta: "[待填写：年份]"
+  #       bullets:
+  #         - text: "[待填写：任务、方法与结论；只写可核实的贡献]"

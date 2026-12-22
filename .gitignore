@@ -1,0 +1,29 @@
+# Local tooling and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+node_modules/
+.pytest_cache/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Local secrets and raw private sources
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+sources/private/
+
+# Build / scratch output
+*.tmp
+*.log
+_tmp/
+_scratch/
+.work/
+exports/

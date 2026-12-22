@@ -1,0 +1,7 @@
+# Preserve exact bytes of frozen and binary artifacts on every platform.
+* -text
+*.pdf binary
+*.pptx binary
+*.doc binary
+*.png binary
+*.jpg binary
